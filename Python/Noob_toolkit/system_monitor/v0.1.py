@@ -18,14 +18,30 @@ def top_5_processes():
     top_5 = sorted(procs, key=lambda p: p['memory_percent'] or 0)[-5:][::-1]
 
     return top_5
-    
+
+def progress_bar(percent):
+    length = 20
+
+    amount = int(percent // 5)
+
+    spaces = length - amount
+    progress = amount * "|"
+
+    progress_bar = f"[{progress}{" " * spaces}]"
+
+    return progress_bar
+
 
 def main():
     try:
         while True:
             cpu, ram, disk = cpu_ram_disk_usage()
-            print("CPU usage percent: ", cpu)
-            print("RAM usage in GB: ", round(ram.used / (1024**3), 2))
+
+            cpu_bar = progress_bar(cpu)
+            ram_bar = progress_bar(ram.percent)
+
+            print("CPU usage percent: ", cpu, f" {cpu_bar}")
+            print("RAM usage in GB: ", round(ram.used / (1024**3), 2), f" {ram_bar}")
             print("Free space on disk in GB", round(disk.free / (1024**3), 2), "\n")
             
             a = top_5_processes()
